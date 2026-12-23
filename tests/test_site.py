@@ -201,9 +201,12 @@ class Site(unittest.TestCase):
             results = list(pool.map(play, players))
         print(f"\n  slowest of {PLAYERS} sign-ins at once: {max(s for _, s in results):.1f}s")
         outcomes = [outcome for outcome, _ in results]
-        self.assertTrue(all(o[0] == "incorrect" for o in outcomes), set(outcomes))
-        # One solve per team counts. Teammates are told it is already solved.
-        self.assertEqual({o[1] for o in outcomes} - {"correct", "already_solved"}, set())
+        # Once a teammate has solved it, CTFd answers "already_solved" to any flag.
+        self.assertEqual(set(outcomes) - {("incorrect", "correct"),
+                                          ("incorrect", "already_solved"),
+                                          ("already_solved", "already_solved")}, set())
+        solves = [right for _, right in outcomes].count("correct")
+        self.assertEqual(solves, len({p["team"] for p in players}))
         type(self).player = players[0]
         type(self).passwords = {p["name"]: p["password"] for p in players}
         type(self).challenge = challenge
