@@ -1,0 +1,212 @@
+/* dfCTF colors and type on top of CTFd's stock theme. Edit and reload the page. */
+
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Martian Mono";
+  src: url("fonts/martian-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root,
+[data-bs-theme="light"] {
+  --df-bg: #f4f4f1;
+  --df-surface: #ffffff;
+  --df-surface-2: #ecece7;
+  --df-line: #d9d8d2;
+  --df-text: #121214;
+  --df-muted: #55544f;
+  --df-accent: #ffd23f;
+  --df-accent-text: #7a5c00;
+  --df-solved: #1e8e4e;
+}
+
+[data-bs-theme="dark"] {
+  --df-bg: #101113;
+  --df-surface: #17181b;
+  --df-surface-2: #1e2024;
+  --df-line: #2b2e33;
+  --df-text: #ece8df;
+  --df-muted: #a09d95;
+  --df-accent-text: #ffd23f;
+  --df-solved: #6fcf97;
+}
+
+:root,
+[data-bs-theme] {
+  --bs-body-bg: var(--df-bg);
+  --bs-body-color: var(--df-text);
+  --bs-body-font-family: "Geist", system-ui, sans-serif;
+  --bs-secondary-bg: var(--df-surface-2);
+  --bs-tertiary-bg: var(--df-surface);
+  --bs-border-color: var(--df-line);
+  --bs-link-color: var(--df-accent-text);
+  --bs-link-hover-color: var(--df-text);
+  --bs-border-radius: 2px;
+}
+
+body {
+  background: var(--df-bg);
+  color: var(--df-text);
+}
+
+/* CTFd sets its fonts on these, so match them. */
+html,
+body,
+.container {
+  font-family: "Geist", system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: "Geist", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+a:not(.btn):not(.nav-link):not(.navbar-brand) {
+  color: var(--df-accent-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--df-accent-text) !important;
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+
+/* The bar stays dark in both modes, as in CTFd. */
+.navbar.bg-dark {
+  background: #101113 !important;
+  border-bottom: 1px solid #2b2e33;
+}
+
+.navbar-brand {
+  font-family: "Martian Mono", monospace;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.navbar .nav-link {
+  color: #a09d95;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  color: #ece8df;
+}
+
+.jumbotron {
+  background: transparent !important;
+  color: var(--df-text) !important;
+  border-bottom: 1px solid var(--df-line);
+}
+
+.btn {
+  border-radius: 2px;
+}
+
+.btn-primary,
+.btn-info,
+.btn-success,
+#challenge-submit {
+  background: var(--df-accent);
+  border-color: var(--df-accent);
+  color: #101113;
+  font-weight: 600;
+}
+
+.btn-primary:hover,
+.btn-info:hover,
+.btn-success:hover,
+#challenge-submit:hover {
+  background: #e6bc2f;
+  border-color: #e6bc2f;
+  color: #101113;
+}
+
+.btn-outline-secondary {
+  border-color: var(--df-muted);
+  color: var(--df-text);
+}
+
+.btn-outline-secondary:hover {
+  background: var(--df-surface-2);
+  border-color: var(--df-text);
+  color: var(--df-text);
+}
+
+.form-control,
+.form-select,
+.modal-content,
+.card {
+  background-color: var(--df-surface);
+  border-color: var(--df-line);
+  border-radius: 2px;
+  color: var(--df-text);
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--df-text);
+  --bs-table-striped-bg: var(--df-surface);
+  --bs-table-striped-color: var(--df-text);
+  border-color: var(--df-line);
+}
+
+.challenge-button.btn-dark {
+  background: var(--df-surface) !important;
+  border: 1px solid var(--df-line);
+  color: var(--df-text);
+  box-shadow: none !important;
+}
+
+.challenge-button.btn-dark:hover {
+  border-color: var(--df-accent-text);
+}
+
+.challenge-button.challenge-solved {
+  background: var(--df-surface-2) !important;
+  border-color: var(--df-solved) !important;
+  color: var(--df-muted);
+}
+
+.text-muted,
+.text-secondary {
+  color: var(--df-muted) !important;
+}
+
+/* Home page */
+.df-home {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 18vh 1rem 4rem;
+}
+
+.df-home h1 {
+  font-family: "Martian Mono", monospace;
+  font-size: clamp(2.75rem, 12vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  margin-bottom: 1.5rem;
+}
+
+.df-home p {
+  color: var(--df-muted);
+  font-size: 1.125rem;
+}
+
+.df-home code {
+  color: var(--df-accent-text);
+  font-family: "Martian Mono", monospace;
+  font-size: 0.9em;
+}
+
+.df-home .btn {
+  margin: 1rem 0.5rem 0 0;
+}

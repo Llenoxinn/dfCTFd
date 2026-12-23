@@ -1,0 +1,42 @@
+{
+	admin off
+	skip_install_trust
+	# Browsers send no server name when the address is an IP, so name it here.
+	default_sni {$SITE_ADDRESS}
+}
+
+# Domains get a public certificate. localhost and IP addresses get a local one.
+{$SITE_ADDRESS} {
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy same-origin
+		-Server
+	}
+
+	# CTFd lets whoever opens an unfinished setup page become the administrator.
+	# scripts/dfctfd.py does the setup from inside, so nobody needs this page.
+	@setup path /setup /setup/*
+	handle @setup {
+		respond "Setup is disabled here. Organizers: run scripts/dfctfd.py up" 403
+	}
+
+	handle_path /dfctf/* {
+		root * /srv/dfctf
+		file_server
+	}
+
+	handle {
+		# /events is a live stream and must not be buffered by compression.
+		@compressible not path /events
+		encode @compressible zstd gzip
+		reverse_proxy ctfd:8000 {
+			# CTFd closes idle connections quickly. Reusing one just as it closes
+			# gives a player a 502, so open a new one each time.
+			transport http {
+				keepalive off
+			}
+			header_down Set-Cookie "^(session=.*)$" "$1; Secure"
+		}
+	}
+}
