@@ -3,7 +3,8 @@
 CTFd counts sign-in attempts per network address: 10 in 5 seconds. A campus often
 shares one address, and Docker Desktop shows every player as the same one, so a
 room of players would lock itself out. This raises the limits that a room shares
-and keeps CTFd's original limit for each account name.
+and applies CTFd's original limit to each account name from each address. It is not
+a limit across all addresses, because then anyone could lock another team out.
 
 CTFd 3.8.9 has these numbers fixed in its code. When a release adds RATELIMIT_
 settings, use those and delete this plugin.

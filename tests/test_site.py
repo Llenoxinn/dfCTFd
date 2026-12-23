@@ -14,6 +14,7 @@ import sys
 import tempfile
 import time
 import unittest
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -209,8 +210,13 @@ class Site(unittest.TestCase):
 
     def test_09b_one_account_cannot_be_guessed_quickly(self):
         browser = Browser(SITE)
-        statuses = [browser.form("/login", name="Player1", password="guess").status
-                    for _ in range(12)]
+        form = {"name": "Player1", "password": "guess", "nonce": browser.nonce("/login")}
+        # A made-up address in this header must not earn extra guesses.
+        statuses = [
+            browser.request("/login", urllib.parse.urlencode(form).encode(),
+                            {"X-Forwarded-For": f"203.0.113.{n}"}).status
+            for n in range(12)
+        ]
         self.assertIn(429, statuses)
         self.assertTrue(Browser(SITE).login("player2", self.passwords["player2"]))
 
