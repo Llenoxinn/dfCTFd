@@ -32,13 +32,22 @@ class Examples(unittest.TestCase):
     def test_challenges_are_cut_off(self):
         probe = (
             "import socket\n"
-            "for host in (('1.1.1.1', 443), ('guest-list', 9001), ('host.docker.internal', 8001)):\n"
-            "    try: socket.create_connection(host, 3); print('reached', host)\n"
+            "for host in (('1.1.1.1', 443), ('guest-list', 9001), ('gate', 9001)):\n"
+            "    try: socket.create_connection(host, 3); print('reached', *host)\n"
             "    except OSError: pass\n"
             "try: open('/app/x', 'w'); print('wrote')\n"
             "except OSError: pass\n"
         )
-        self.assertEqual(run(*COMPOSE, "exec", "-T", "staff-door", "python", "-c", probe), "")
+        self.assertEqual(run(*COMPOSE, "exec", "-T", "staff-door", "python", "-c", probe).strip(),
+                         "reached gate 9001")
+
+    def test_the_host_has_no_address_on_challenge_networks(self):
+        # Docker gives the host the first address (.1) unless the gateway is isolated.
+        for network in ("staff-door", "guest-list"):
+            with self.subTest(network):
+                addresses = run("docker", "network", "inspect", f"{COMPOSE[-1]}_{network}",
+                                "--format", "{{range .Containers}}{{.IPv4Address}} {{end}}")
+                self.assertRegex(addresses, r"\.1/")
 
 
 if __name__ == "__main__":
