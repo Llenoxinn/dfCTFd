@@ -176,6 +176,12 @@ a:not(.btn):not(.nav-link):not(.navbar-brand) {
   color: var(--df-muted);
 }
 
+.nav-pills .nav-link.active {
+  background: var(--df-accent);
+  color: #101113 !important;
+  font-weight: 600;
+}
+
 .text-muted,
 .text-secondary {
   color: var(--df-muted) !important;
@@ -209,4 +215,231 @@ a:not(.btn):not(.nav-link):not(.navbar-brand) {
 
 .df-home .btn {
   margin: 1rem 0.5rem 0 0;
+}
+
+.df-when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.75rem;
+  width: calc(100% - 2rem);
+  max-width: 40rem;
+  margin: -1.5rem auto 4rem;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--df-line);
+}
+
+/* A class that sets display would otherwise win over the hidden attribute. */
+.df-when[hidden] {
+  display: none;
+}
+
+.df-when dt,
+.df-stats dt {
+  color: var(--df-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.df-when dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Scoreboard, team and profile pages */
+.df-tabs {
+  display: flex;
+  gap: 1.75rem;
+  margin: 1.5rem 0;
+  border-bottom: 1px solid var(--df-line);
+}
+
+.df-tabs button {
+  margin-bottom: -1px;
+  padding: 0.5rem 0;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--df-muted);
+  font-weight: 500;
+}
+
+.df-tabs button:hover,
+.df-tabs [aria-selected="true"] {
+  color: var(--df-text);
+}
+
+.df-tabs [aria-selected="true"] {
+  border-color: var(--df-accent-text);
+}
+
+.df-chart {
+  height: 300px;
+  margin-bottom: 1.5rem;
+}
+
+.df-chart-scores {
+  height: 440px;
+}
+
+.df-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.df-tip-row strong {
+  margin-left: auto;
+  padding-left: 0.75rem;
+}
+
+.df-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.df-line {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  margin-right: 0.6rem;
+  border-radius: 2px;
+  background: var(--slot, transparent);
+  vertical-align: middle;
+}
+
+.df-tag {
+  margin-left: 0.6rem;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--df-muted);
+  color: var(--df-muted);
+  font-size: 0.75rem;
+}
+
+/* CTFd centers table cells with a stronger rule. */
+.table.df-table tr > * {
+  padding-inline: 0.75rem !important;
+  text-align: left !important;
+  overflow-wrap: anywhere;
+}
+
+.table.df-table thead th {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.table.df-table tr > :last-child {
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+#df-scoreboard .df-table th:first-child {
+  width: 4.5rem;
+}
+
+.df-account {
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+}
+
+.df-account h3 {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.df-account-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.df-account-head h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.df-account-head p {
+  margin: 0.25rem 0 0;
+  color: var(--df-muted);
+}
+
+.df-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  color: var(--df-muted);
+}
+
+.df-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.df-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.df-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.df-stats dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.df-category {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.45rem 0;
+}
+
+.df-category > span:last-child {
+  color: var(--df-muted);
+  white-space: nowrap;
+}
+
+.df-bar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--df-line);
+}
+
+.df-bar i {
+  display: block;
+  height: 100%;
+  background: var(--df-solved);
+}
+
+.df-awards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.df-awards li {
+  display: flex;
+  gap: 0.9rem;
+  align-items: baseline;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--df-line);
+}
+
+.df-awards li > span {
+  margin-left: auto;
 }

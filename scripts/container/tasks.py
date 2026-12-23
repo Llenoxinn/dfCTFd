@@ -117,6 +117,7 @@ def setup(app):
         if not is_setup() or Admins.query.first() is None:
             sys.exit("CTFd rejected the setup. Check the ADMIN_ values in .env.")
     apply_access()
+    set_config("ctf_theme", "dfctf")
     set_config("theme_header", (BRANDING / "header.html").read_text(encoding="utf-8"))
     add_pages()
     set_config(UNFINISHED, False)

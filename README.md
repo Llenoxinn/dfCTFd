@@ -1,47 +1,110 @@
+<div align="center">
+
 # dfCTFd
 
-dfCTFd runs capture-the-flag (CTF) competitions for students at the University of
-the Philippines Cebu. In a CTF, teams solve security puzzles. Each solved puzzle
+**Host a capture-the-flag competition, online or in one room.**
+
+The setup dfCTF uses for students at the University of the Philippines Cebu,
+built on [CTFd](https://github.com/CTFd/CTFd).
+
+[![Tests](https://github.com/Llenoxinn/dfCTFd/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/Llenoxinn/dfCTFd/actions/workflows/test.yml)
+
+[Quick start](#quick-start) ·
+[Guides](#guides) ·
+[Commands](#commands-and-settings) ·
+[Challenges](#challenges) ·
+[How it works](#how-it-works) ·
+[Status](#status)
+
+<img src="docs/images/home.png" width="800" alt="dfCTF home page with buttons to the challenges and the rules, and the time left in the event">
+
+</div>
+
+In a capture-the-flag (CTF) competition, teams solve security puzzles. Each solved puzzle
 reveals a hidden text called a flag, which they submit for points.
 
-[CTFd](https://github.com/CTFd/CTFd) provides the accounts, teams, challenges and
-scoreboard. This repository adds what an organizer would otherwise work out alone:
-HTTPS, a safe first setup, rules for who may join, backups, dfCTF styling, sample
-challenges, and guides for people who have never hosted an event.
+CTFd provides the accounts, teams, challenges and scoreboard. This repository adds what an
+organizer would otherwise work out alone:
+
+- **Setup in two commands,** with HTTPS and random passwords
+- **Rules for who can join:** a UP email and a code online, or accounts made by organizers
+- **Backups** that can move an event to another computer
+- **Sample challenges** for web, pwn and forensics, each with a solution
+- **Step-by-step guides** for people who have never hosted an event
 
 This is a student project, not an official University or CTFd project.
 
-![dfCTF home page with buttons to the challenges and the rules](docs/images/home.png)
-
-**Contents:** [What players see](#what-players-see) ·
-[Two ways to host](#two-ways-to-host) ·
-[Try it on your computer](#try-it-on-your-computer) ·
-[Running an event](#running-an-event) ·
-[Challenges](#challenges) ·
-[How it works](#how-it-works) ·
-[Tests](#tests) ·
-[Status](#status)
-
 ## What players see
 
-The screenshots show made-up teams and placeholder challenges.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/challenges.png" alt="Challenge board grouped by category, with solved challenges outlined in green">
+      <p><b>Challenge board.</b> Solved challenges get a green border.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/scoreboard.png" alt="Scoreboard with a chart of team scores over time and a ranked list of teams">
+      <p><b>Scoreboard.</b> The Top players tab ranks people by the points they earned for their team.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/challenge.png" alt="A challenge with its description, a hint, a file to download and a box for the flag">
+      <p><b>A challenge.</b> Read it, download the files, submit the flag.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/team.png" alt="Team page in light mode, with its place and points, a score chart, members, and solves by category">
+      <p><b>Team page,</b> in light mode. Each player has one too.</p>
+    </td>
+  </tr>
+</table>
 
-**The challenge board.** Solved challenges get a green border.
+<sub>The teams are made up, and most of the challenges are placeholders. Select a picture to enlarge it.</sub>
 
-![Challenge board grouped by category, with solved challenges outlined in green](docs/images/challenges.png)
+## Quick start
 
-**A challenge.** Players read the description, download any files, and submit the flag.
+You need [Docker](https://docs.docker.com/get-started/get-docker/) and Python 3.10 or
+newer. There are no Python packages to install. On Ubuntu, type `python3` instead of
+`python`.
 
-![Night Shift challenge with its description, a hint, a file to download and a box for the flag](docs/images/challenge.png)
+1. **Get the code.**
 
-**The scoreboard,** here in light mode. Players can switch between light and dark.
+   ```bash
+   git clone https://github.com/Llenoxinn/dfCTFd.git
+   cd dfCTFd
+   ```
 
-![Scoreboard with a chart of team scores over time and a ranked list of seven teams](docs/images/scoreboard.png)
+2. **Create the settings file.** This makes `.env`, with random passwords in it.
+
+   ```bash
+   python scripts/dfctfd.py init
+   ```
+
+3. **Start the site.** The first time, this also downloads the images and sets up CTFd.
+
+   ```bash
+   python scripts/dfctfd.py up
+   ```
+
+   It ends with:
+
+   ```text
+   Setup finished. Sign in as organizer.
+   The site is running.
+   ```
+
+4. **Sign in** at <https://localhost> as `organizer`, with the `ADMIN_PASSWORD` from `.env`.
+
+> [!NOTE]
+> Your browser warns about the certificate because your own computer made it. No other
+> device can open the site until you change `BIND_ADDRESS`.
+
+To stop the site and keep its data, run `docker compose stop`. If something fails, look up
+the message in [Troubleshooting](docs/guides/troubleshooting.md).
 
 ## Two ways to host
 
-`MODE` in the settings file picks one. Both need an account to see challenges,
-players or scores.
+`MODE` in `.env` picks one. Both need an account to see challenges, players or scores.
 
 | | Online | Face-to-face |
 | --- | --- | --- |
@@ -53,39 +116,24 @@ players or scores.
 | Needs internet | Yes | Only for the first download |
 | Guide | [Online setup](docs/guides/online-setup.md) | [Face-to-face setup](docs/guides/face-to-face-setup.md) |
 
-An `up.edu.ph` address does not always show which campus someone is from, so give the
-registration code only to UP Cebu groups.
+> [!IMPORTANT]
+> An `up.edu.ph` address does not always show which campus someone is from. Give the
+> registration code only to UP Cebu groups.
 
-## Try it on your computer
+## Guides
 
-You need [Docker](https://docs.docker.com/get-started/get-docker/) and Python 3.10 or
-newer. There are no Python packages to install.
+Each guide gives the steps, what you should see, and what to do if you don't.
 
-```bash
-git clone https://github.com/Llenoxinn/dfCTFd.git
-cd dfCTFd
-python scripts/dfctfd.py init
-python scripts/dfctfd.py up
-```
+| Guide | Use it to |
+| --- | --- |
+| [Online setup](docs/guides/online-setup.md) | Put the site on a server with a domain and email |
+| [Face-to-face setup](docs/guides/face-to-face-setup.md) | Choose a network, open the site to it and test it |
+| [Accounts and teams](docs/guides/accounts-and-teams.md) | Register players, and help those who cannot sign in |
+| [Writing challenges](docs/guides/writing-challenges.md) | Make file, web and pwn challenges and add them to CTFd |
+| [Backup and restore](docs/guides/backup-and-restore.md) | Save an event, or move it to another computer |
+| [Troubleshooting](docs/guides/troubleshooting.md) | Look up a problem by its symptom |
 
-On Ubuntu, type `python3` instead of `python`.
-
-`init` creates `.env`, the settings file, with random passwords in it. `up` downloads
-the images, completes CTFd's setup and starts the site. It ends with:
-
-```text
-Setup finished. Sign in as organizer.
-The site is running.
-```
-
-Open <https://localhost> and sign in as `organizer`, using the `ADMIN_PASSWORD` from
-`.env`. The browser warns about the certificate because your own computer made it.
-No other device can open the site until you change `BIND_ADDRESS`.
-
-To stop the site and keep its data, run `docker compose stop`. If something fails, look
-up the message in [Troubleshooting](docs/guides/troubleshooting.md).
-
-## Running an event
+## Commands and settings
 
 Run each command as `python scripts/dfctfd.py <command>`.
 
@@ -98,8 +146,11 @@ Run each command as `python scripts/dfctfd.py <command>`.
 | `backup` | Saves accounts, challenges, files and scores to one zip file |
 | `restore FILE --yes` | Replaces the site with a backup, after backing up what is there now |
 
-These are the settings you are most likely to change. [`.env.example`](.env.example)
-explains all of them.
+<details>
+<summary><b>Settings you are most likely to change</b></summary>
+<br>
+
+They are in `.env`. [`.env.example`](.env.example) explains all of them.
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
@@ -110,21 +161,30 @@ explains all of them.
 | `ALLOWED_EMAIL_DOMAINS` | `up.edu.ph` | Who can register online |
 | `REGISTRATION_CODE` | Random | The code players need to register online |
 
-Everything else happens in CTFd's admin panel: adding challenges, setting the start and
-end time, resetting passwords and posting announcements.
+</details>
 
-![CTFd admin panel listing challenges with their category, points and visibility](docs/images/admin.png)
+<details>
+<summary><b>What to do in the admin panel</b></summary>
+<br>
 
-The guides give each step, what you should see, and what to do if you don't:
+Add challenges, set the start and end time, reset passwords and post announcements.
 
-| Guide | Use it to |
-| --- | --- |
-| [Online setup](docs/guides/online-setup.md) | Put the site on a server with a domain and email |
-| [Face-to-face setup](docs/guides/face-to-face-setup.md) | Choose a network, open the site to it and test it |
-| [Accounts and teams](docs/guides/accounts-and-teams.md) | Register players, and help those who cannot sign in |
-| [Writing challenges](docs/guides/writing-challenges.md) | Make file, web and pwn challenges and add them to CTFd |
-| [Backup and restore](docs/guides/backup-and-restore.md) | Save an event, or move it to another computer |
-| [Troubleshooting](docs/guides/troubleshooting.md) | Look up a problem by its symptom |
+<img src="docs/images/admin.png" width="800" alt="CTFd admin panel listing challenges with their category, points and visibility">
+
+</details>
+
+<details>
+<summary><b>Update to a newer version</b></summary>
+<br>
+
+1. Make a backup: `python scripts/dfctfd.py backup`
+2. Get the new version: `git pull`
+3. Restart the site: `python scripts/dfctfd.py up`
+
+An update never changes your settings, so a site made with v0.1 keeps its old look until
+you choose `dfctf` in **Admin Panel → Config → Theme**.
+
+</details>
 
 ## Challenges
 
@@ -147,8 +207,9 @@ python web-staff-door/solve.py
 
 The last command prints `dfCTF{sample_quotes_open_doors}`.
 
-**The sample flags are public, so do not use these challenges in a real event.** Copy the
-folder to a private repository and write your own there.
+> [!WARNING]
+> The sample flags are public, so do not use these challenges in a real event. Copy the
+> folder to a private repository and write your own there.
 
 ## How it works
 
@@ -180,7 +241,12 @@ flowchart LR
 - **Pages load nothing from other sites.** Fonts and styles are stored here, so the site
   looks the same without internet.
 - **CTFd itself is not modified.** [`compose.yaml`](compose.yaml) pins the official image,
-  version 3.8.9. The changes are settings, a stylesheet and that plugin.
+  version 3.8.9. The changes are settings, that plugin and a theme with only the pages
+  dfCTF redesigns. CTFd provides the rest, including the challenge board.
+
+<details>
+<summary><b>What is in each folder</b></summary>
+<br>
 
 | Path | Contents |
 | --- | --- |
@@ -189,18 +255,17 @@ flowchart LR
 | `scripts/dfctfd.py` | The organizer's command |
 | `scripts/container/` | The part of that command that runs inside CTFd |
 | `plugins/dfctfd_limits/` | The sign-in limits |
-| `branding/` | Stylesheet, fonts, home page and rules |
+| `theme/` | Home, scoreboard, team and profile pages |
+| `branding/` | Stylesheet, fonts, and the text of the home page and rules |
 | `examples/` | Sample challenges |
 | `docs/` | Guides, screenshots and the [plan](docs/specs/event-platform.md) |
 | `tests/` | Automated tests |
 
-### Keep event data out of this repository
+</details>
 
-This repository is public. Real challenges, flags, player lists, backups and `.env`
-belong somewhere private. `.gitignore` covers the usual places, but check `git status`
-before every commit.
-
-## Tests
+<details>
+<summary><b>Run the tests</b></summary>
+<br>
 
 ```bash
 python -m unittest -v tests.test_site
@@ -212,23 +277,30 @@ site that is already running.
 
 - `test_site` starts a temporary site and plays through an event: registration, email
   confirmation, 100 players signing in at once, a solve, a backup and a restore. It takes
-  about five minutes on a laptop.
+  five to ten minutes on a laptop.
 - `test_examples` builds the samples, solves each one, and checks what they can reach.
+
+</details>
+
+> [!CAUTION]
+> This repository is public. Keep real challenges, flags, player lists, backups and `.env`
+> somewhere private. `.gitignore` covers the usual places, but check `git status` before
+> every commit.
 
 ## Status
 
-v0.1 passes its tests on one Windows laptop. It has not yet run on a real server, sent
-email to real UP addresses, or hosted players on a venue network. **Rehearse on the
-computer and network you will use before relying on it.**
-
 | Version | Adds | Status |
 | --- | --- | --- |
-| v0.1 | A complete event, online or face-to-face | In testing |
-| v0.2 | A full dfCTF theme with a Top players board | Planned |
+| v0.1 | A complete event, online or face-to-face | Done |
+| v0.2 | dfCTF scoreboard, team and profile pages, with a Top players board | In testing |
 | v0.3 | Launch Instance: a private copy of a challenge for each team | Planned |
 | v1.0 | Load test, security review, rehearsal and event-day runbook | Planned |
 
+The tests pass on one Windows laptop and on Ubuntu in GitHub Actions. The site has not yet
+run on a real server, sent email to real UP addresses, or hosted players on a venue network.
+**Rehearse on the computer and network you will use before relying on it.**
+
 ## License
 
-[Apache 2.0](LICENSE), the same license as CTFd. The fonts in `branding/fonts` use the
-SIL Open Font License.
+[Apache 2.0](LICENSE), the same license as CTFd. The fonts in `branding/fonts` use the SIL
+Open Font License. The charts use [Apache ECharts](theme/licenses/echarts-LICENSE.txt).

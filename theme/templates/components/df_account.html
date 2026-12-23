@@ -1,0 +1,92 @@
+{# The graph, categories, awards and solves shared by team and profile pages.
+   Needs: kind ("teams" or "users"), ident ("me" or a number), solves, awards. #}
+{% if solves or awards %}
+  <div class="df-chart" data-kind="{{ kind }}" data-ident="{{ ident }}" id="df-account-chart" hidden></div>
+{% endif %}
+
+<div class="row">
+  {% if kind == "teams" %}
+    <div class="col-md-6">
+      <h3>{% trans %}Members{% endtrans %}</h3>
+      <table class="table table-striped align-middle df-table">
+        <thead>
+          <tr>
+            <th>{% trans %}User Name{% endtrans %}</th>
+            <th>{% trans %}Score{% endtrans %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for member in team.members if not member.hidden and not member.banned %}
+            <tr>
+              <td>
+                <a href="{{ url_for('users.public', user_id=member.id) }}">{{ member.name }}</a>
+                {% if member.bracket_id %}
+                  <span class="badge bg-secondary ms-2">{{ member.bracket.name }}</span>
+                {% endif %}
+                {% if team.captain_id == member.id %}
+                  <span class="df-tag">{% trans %}Captain{% endtrans %}</span>
+                {% endif %}
+              </td>
+              <td>{{ member.score if member.score is not none }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+
+  {% if solves %}
+    <div class="col-md-6" id="df-categories" hidden>
+      <h3>Solved by category</h3>
+    </div>
+  {% endif %}
+
+  {% if awards %}
+    <div class="col-md-6">
+      <h3>{% trans %}Awards{% endtrans %}</h3>
+      <ul class="df-awards">
+        {% for award in awards %}
+          <li>
+            <i class="award-icon award-{{ award.icon }} fa-lg" aria-hidden="true"></i>
+            <div>
+              <strong>{{ award.name }}</strong>
+              {% if award.category %}<span class="text-muted">{{ award.category }}</span>{% endif %}
+              {% if award.description %}<div class="text-muted">{{ award.description }}</div>{% endif %}
+            </div>
+            <span>{{ award.value }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+</div>
+
+{% if solves %}
+  <h3>{% trans %}Solves{% endtrans %}</h3>
+  <table class="table table-striped align-middle df-table">
+    <thead>
+      <tr>
+        <th>{% trans %}Challenge{% endtrans %}</th>
+        <th class="d-none d-md-table-cell">{% trans %}Category{% endtrans %}</th>
+        {% if kind == "teams" %}<th>Solved by</th>{% endif %}
+        <th>{% trans %}Time{% endtrans %}</th>
+        <th>{% trans %}Value{% endtrans %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for solve in solves %}
+        <tr>
+          <td>
+            <a href="{{ url_for('challenges.listing') }}#{{ solve.challenge.name }}-{{ solve.challenge.id }}">{{ solve.challenge.name }}</a>
+          </td>
+          <td class="d-none d-md-table-cell">{{ solve.challenge.category }}</td>
+          {% if kind == "teams" %}<td>{{ solve.user.name }}</td>{% endif %}
+          <td class="solve-time"><span data-time="{{ solve.date | isoformat }}"></span></td>
+          <td>{{ solve.challenge.value }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% elif not awards %}
+  <h3 class="text-center text-muted py-5">{% trans %}No solves yet{% endtrans %}</h3>
+{% endif %}

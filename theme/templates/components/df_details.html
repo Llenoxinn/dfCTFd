@@ -1,0 +1,12 @@
+{# Optional details a team or player filled in. Needs: who. #}
+<div class="df-details">
+  {% if who.bracket_id %}<span>{{ who.bracket.name }}</span>{% endif %}
+  {% if who.affiliation %}<span>{{ who.affiliation }}</span>{% endif %}
+  {% if who.country %}
+    <span><i class="flag-{{ who.country.lower() }}"></i> {{ lookup_country_code(who.country) }}</span>
+  {% endif %}
+  {% for field in who.fields %}<span>{{ field.name }}: {{ field.value }}</span>{% endfor %}
+  {% if who.website and (who.website.startswith("http://") or who.website.startswith("https://")) %}
+    <a href="{{ who.website }}" target="_blank" rel="noopener">{{ who.website }}</a>
+  {% endif %}
+</div>

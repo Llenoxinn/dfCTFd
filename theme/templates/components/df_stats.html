@@ -1,0 +1,6 @@
+{# Needs: place, place_label, score, solves. The page script adds the share of correct flags. #}
+<dl class="df-stats">
+  {% if place %}<div><dt>{{ place_label }}</dt><dd>{{ place }}</dd></div>{% endif %}
+  {% if score is defined and score is not none %}<div><dt>{% trans %}points{% endtrans %}</dt><dd>{{ score }}</dd></div>{% endif %}
+  <div><dt>solves</dt><dd>{{ solves | length }}</dd></div>
+</dl>

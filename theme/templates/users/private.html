@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="container df-account">
+    <header class="df-account-head">
+      <div>
+        <h1>{{ user.name }}</h1>
+        {% if user.team_id %}
+          <p>Plays for <a href="{{ url_for('teams.public', team_id=user.team_id) }}">{{ user.team.name }}</a></p>
+        {% endif %}
+        {% with who = user %}{% include "components/df_details.html" %}{% endwith %}
+      </div>
+      <div class="df-actions">
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('views.settings') }}">Edit profile</a>
+      </div>
+    </header>
+
+    {% include "components/errors.html" %}
+    {% with solves = user.solves, awards = user.awards %}
+      {% with place = user.place, place_label = "among players", score = user.get_score(admin=True) %}
+        {% include "components/df_stats.html" %}
+      {% endwith %}
+      {% with kind = "users", ident = "me" %}{% include "components/df_account.html" %}{% endwith %}
+    {% endwith %}
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/page.js") }}
+  {% include "components/df_scripts.html" %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="container df-account">
+    <header class="df-account-head">
+      <div>
+        <h1>{{ team.name }}</h1>
+        {% with who = team %}{% include "components/df_details.html" %}{% endwith %}
+      </div>
+    </header>
+
+    {% include "components/errors.html" %}
+    {% with place_label = "place" %}{% include "components/df_stats.html" %}{% endwith %}
+    {% with kind = "teams", ident = team.id %}{% include "components/df_account.html" %}{% endwith %}
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/page.js") }}
+  {% include "components/df_scripts.html" %}
+{% endblock %}
