@@ -242,8 +242,9 @@ class Site(unittest.TestCase):
 
         self.assertEqual(login.get(f"/teams/{team['id']}?error=x").status, 200)
 
+        # Not player1: the test before this one just used up its sign-in attempts.
         teammate = Browser(SITE)
-        self.assertTrue(teammate.login("player1", self.passwords["player1"]))
+        self.assertTrue(teammate.login("player3", self.passwords["player3"]))
         self.assertNotIn("Disband Team</button>", teammate.get("/team").text)
 
         # The Top players tab adds these two replies together.
