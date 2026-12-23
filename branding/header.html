@@ -1,0 +1,15 @@
+<link rel="stylesheet" href="/dfctf/dfctf.css">
+<script>
+  // Dark is the dfCTF default. On a first visit, save it and load the page again
+  // so CTFd's own light and dark switch starts from it.
+  try {
+    if (!localStorage.getItem("theme")) {
+      localStorage.setItem("theme", "dark");
+      if (localStorage.getItem("theme") && document.documentElement.dataset.bsTheme !== "dark") {
+        location.reload();
+      }
+    }
+  } catch (error) {
+    // Storage is blocked. CTFd falls back to the browser's preference.
+  }
+</script>

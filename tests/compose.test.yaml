@@ -1,0 +1,6 @@
+# Added to compose.yaml by tests/test_site.py. Catches email instead of sending it.
+services:
+  mail:
+    image: axllent/mailpit:v1.35.1
+    networks: [web]
+    ports: ["127.0.0.1:18025:8025"]
