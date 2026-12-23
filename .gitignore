@@ -1,0 +1,9 @@
+# Secrets and event data. This repository is public.
+.env
+.env.*
+!.env.example
+/backups/
+/accounts/
+
+__pycache__/
+*.pyc
