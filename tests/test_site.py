@@ -232,6 +232,25 @@ class Site(unittest.TestCase):
         solved = {c["id"]: c["solved_by_me"] for c in player.api("/challenges").json()["data"]}
         self.assertTrue(solved[self.challenge])
 
+    def test_11b_interrupted_setup_is_finished_by_the_next_start(self):
+        # Local mode, so anything left open shows up as a registration form.
+        self.change_settings(MODE="local")
+        self.compose(
+            "exec", "-T", "ctfd", "python", "-c",
+            "from CTFd import create_app\n"
+            "with create_app().app_context():\n"
+            "    from CTFd.utils import set_config\n"
+            "    set_config('registration_visibility', 'public')\n"
+            "    set_config('registration_code', None)\n"
+            "    set_config('dfctfd_setup_unfinished', True)\n",
+        )
+        self.assertIn('name="password"', Browser(SITE).get("/register").text)
+        self.cli("up")
+        self.assertNotIn('name="password"', Browser(SITE).get("/register").text)
+        self.assertIn("Already set up", self.cli("up").stderr)
+        self.change_settings(MODE="online")
+        self.cli("configure")
+
     def test_12_damaged_backup_is_refused(self):
         broken = Path(self.folder.name) / "broken.zip"
         broken.write_bytes(b"not a zip")

@@ -54,17 +54,8 @@ def apply_access():
     say(f"Access rules applied for {setting('MODE')} mode.")
 
 
-def setup(app):
-    from CTFd.models import Pages, db
-    from CTFd.utils import set_config
-    from CTFd.utils.config import is_setup
-
-    check_settings()
-    if is_setup():
-        say("Already set up. Existing settings were kept.")
-        return
-
-    # The same form the browser setup page submits.
+def submit_setup_form(app):
+    """Send the same form the browser setup page sends."""
     with app.test_client() as client:
         base = {"base_url": f"https://{os.environ['SITE_ADDRESS']}"}
         client.get("/setup", **base)
@@ -83,29 +74,48 @@ def setup(app):
             },
             **base,
         )
-    if not is_setup():
-        sys.exit("CTFd rejected the setup. Check the ADMIN_ values in .env.")
 
+
+def add_pages():
+    from CTFd.cache import clear_pages
+    from CTFd.models import Pages, db
+
+    for route, title, file, kind in (
+        ("index", setting("EVENT_NAME"), "index.html", "html"),
+        ("rules", "Rules", "rules.md", "markdown"),
+    ):
+        page = Pages.query.filter_by(route=route).first()
+        if page is None:
+            page = Pages(route=route, draft=False, hidden=False, auth_required=False)
+            db.session.add(page)
+        page.title = title
+        page.format = kind
+        page.content = (BRANDING / "pages" / file).read_text(encoding="utf-8")
+    db.session.commit()
+    clear_pages()
+
+
+def setup(app):
+    from CTFd.utils import get_config, set_config
+    from CTFd.utils.config import is_setup
+
+    check_settings()
+    # CTFd opens registration partway through its own setup. This note makes the
+    # next run finish the job if this one is interrupted.
+    unfinished = "dfctfd_setup_unfinished"
+    if is_setup() and not get_config(unfinished):
+        say("Already set up. Existing settings were kept.")
+        return
+
+    if not is_setup():
+        set_config(unfinished, True)
+        submit_setup_form(app)
+        if not is_setup():
+            sys.exit("CTFd rejected the setup. Check the ADMIN_ values in .env.")
     apply_access()
     set_config("theme_header", (BRANDING / "header.html").read_text(encoding="utf-8"))
-    home = Pages.query.filter_by(route="index").one()
-    home.content = (BRANDING / "pages/index.html").read_text(encoding="utf-8")
-    home.format = "html"
-    db.session.add(
-        Pages(
-            title="Rules",
-            route="rules",
-            content=(BRANDING / "pages/rules.md").read_text(encoding="utf-8"),
-            format="markdown",
-            draft=False,
-            hidden=False,
-            auth_required=False,
-        )
-    )
-    db.session.commit()
-    from CTFd.cache import clear_pages
-
-    clear_pages()
+    add_pages()
+    set_config(unfinished, False)
     say(f"Setup finished. Sign in as {setting('ADMIN_NAME')}.")
 
 
