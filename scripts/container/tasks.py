@@ -54,6 +54,11 @@ def apply_access():
     say(f"Access rules applied for {setting('MODE')} mode.")
 
 
+# CTFd opens registration, and marks itself set up, before it saves the
+# administrator. This setting makes the next start finish an interrupted setup.
+UNFINISHED = "dfctfd_setup_unfinished"
+
+
 def submit_setup_form(app):
     """Send the same form the browser setup page sends."""
     with app.test_client() as client:
@@ -96,35 +101,35 @@ def add_pages():
 
 
 def setup(app):
+    from CTFd.models import Admins
     from CTFd.utils import get_config, set_config
     from CTFd.utils.config import is_setup
 
     check_settings()
-    # CTFd opens registration partway through its own setup. This note makes the
-    # next run finish the job if this one is interrupted.
-    unfinished = "dfctfd_setup_unfinished"
-    if is_setup() and not get_config(unfinished):
+    if is_setup() and not get_config(UNFINISHED):
         say("Already set up. Existing settings were kept.")
         return
 
-    if not is_setup():
-        set_config(unfinished, True)
+    if not is_setup() or Admins.query.first() is None:
+        set_config(UNFINISHED, True)
+        set_config("setup", False)
         submit_setup_form(app)
-        if not is_setup():
+        if not is_setup() or Admins.query.first() is None:
             sys.exit("CTFd rejected the setup. Check the ADMIN_ values in .env.")
     apply_access()
     set_config("theme_header", (BRANDING / "header.html").read_text(encoding="utf-8"))
     add_pages()
-    set_config(unfinished, False)
+    set_config(UNFINISHED, False)
     say(f"Setup finished. Sign in as {setting('ADMIN_NAME')}.")
 
 
 def configure(app):
+    from CTFd.utils import get_config
     from CTFd.utils.config import is_setup
 
     check_settings()
-    if not is_setup():
-        sys.exit("The site is not set up yet. Run: python scripts/dfctfd.py up")
+    if not is_setup() or get_config(UNFINISHED):
+        sys.exit("Setup has not finished yet. Run: python scripts/dfctfd.py up")
     apply_access()
 
 

@@ -241,19 +241,27 @@ class Site(unittest.TestCase):
     def test_11b_interrupted_setup_is_finished_by_the_next_start(self):
         # Local mode, so anything left open shows up as a registration form.
         self.change_settings(MODE="local")
-        self.compose(
-            "exec", "-T", "ctfd", "python", "-c",
+        interrupt = (
             "from CTFd import create_app\n"
             "with create_app().app_context():\n"
+            "    from CTFd.models import Admins, db\n"
             "    from CTFd.utils import set_config\n"
             "    set_config('registration_visibility', 'public')\n"
             "    set_config('registration_code', None)\n"
-            "    set_config('dfctfd_setup_unfinished', True)\n",
+            "    set_config('dfctfd_setup_unfinished', True)\n"
         )
-        self.assertIn('name="password"', Browser(SITE).get("/register").text)
-        self.cli("up")
-        self.assertNotIn('name="password"', Browser(SITE).get("/register").text)
+        lose_admin = "    db.session.delete(Admins.query.one())\n    db.session.commit()\n"
+        for name, code in (("open", interrupt), ("no admin", interrupt + lose_admin)):
+            with self.subTest(name):
+                self.compose("exec", "-T", "ctfd", "python", "-c", code)
+                self.assertIn('name="password"', Browser(SITE).get("/register").text)
+                refused = self.cli("configure", ok=False)
+                self.assertNotEqual(refused.returncode, 0)
+                self.cli("up")
+                self.assertNotIn('name="password"', Browser(SITE).get("/register").text)
         self.assertIn("Already set up", self.cli("up").stderr)
+        type(self).admin = Browser(SITE)
+        self.assertTrue(self.admin.login("organizer", self.settings()["ADMIN_PASSWORD"]))
         self.change_settings(MODE="online")
         self.cli("configure")
 
