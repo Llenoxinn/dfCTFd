@@ -1,0 +1,17 @@
+name: "Sample: Staff Door"
+author: dfCTF
+category: Web exploitation
+description: |
+  Only `admin` gets past the staff door, and nobody remembers the password.
+value: 100
+type: standard
+connection_info: http://localhost:8001
+flags:
+  - dfCTF{sample_quotes_open_doors}
+tags:
+  - easy
+hints:
+  - content: What happens if your username contains a single quote?
+    cost: 0
+state: hidden
+version: "0.1"

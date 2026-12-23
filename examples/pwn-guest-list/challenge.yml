@@ -1,0 +1,21 @@
+name: "Sample: Guest List"
+author: dfCTF
+category: Binary exploitation
+description: |
+  The doorman writes down your name and checks if you are a VIP. You are not. Yet.
+
+  Connect with `nc`. The source code is attached.
+value: 100
+type: standard
+connection_info: nc localhost 9001
+flags:
+  - dfCTF{sample_name_too_long_for_the_list}
+tags:
+  - easy
+hints:
+  - content: Compare how much room the name has with how much is read into it.
+    cost: 0
+files:
+  - guestlist.c
+state: hidden
+version: "0.1"

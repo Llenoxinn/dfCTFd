@@ -1,0 +1,52 @@
+# Sample web and pwn challenges. Run this on the challenge machine, never on
+# the machine that runs CTFd.
+name: dfctfd-examples
+
+x-challenge: &challenge
+  restart: unless-stopped
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 128m
+  cpus: 0.5
+  pids_limit: 256
+
+services:
+  # The only service with public ports. Challenges themselves have no route to
+  # the internet, to this machine, or to each other.
+  gate:
+    image: nginx:1.30.9-alpine
+    restart: unless-stopped
+    user: nginx
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ./gate.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "${CHALLENGE_BIND:-127.0.0.1}:8001:8001"
+      - "${CHALLENGE_BIND:-127.0.0.1}:9001:9001"
+    networks: [public, staff-door, guest-list]
+    depends_on: [staff-door, guest-list]
+
+  staff-door:
+    <<: *challenge
+    build: web-staff-door
+    networks: [staff-door]
+
+  guest-list:
+    <<: *challenge
+    build: pwn-guest-list
+    networks: [guest-list]
+
+networks:
+  public:
+  staff-door:
+    internal: true
+    driver_opts: &isolated
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  guest-list:
+    internal: true
+    driver_opts: *isolated
