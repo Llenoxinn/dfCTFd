@@ -1,6 +1,7 @@
 # dfCTFd plan
 
-Status: approved. v0.1 is being built.
+Status: approved. v0.1 is built and tested on one computer. Not yet run on a real
+server or event network.
 
 ## Goal
 
