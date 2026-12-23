@@ -14,7 +14,8 @@ x-challenge: &challenge
 
 services:
   # The only service with public ports. Challenges themselves have no route to
-  # the internet, to this machine, or to each other.
+  # the internet or to this machine. Through the gate they can reach the same
+  # public ports that any player can, and nothing else.
   gate:
     image: nginx:1.30.9-alpine
     restart: unless-stopped

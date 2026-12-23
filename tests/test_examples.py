@@ -32,7 +32,7 @@ class Examples(unittest.TestCase):
     def test_challenges_are_cut_off(self):
         probe = (
             "import socket\n"
-            "for host in (('1.1.1.1', 443), ('guest-list', 9001)):\n"
+            "for host in (('1.1.1.1', 443), ('guest-list', 9001), ('host.docker.internal', 8001)):\n"
             "    try: socket.create_connection(host, 3); print('reached', host)\n"
             "    except OSError: pass\n"
             "try: open('/app/x', 'w'); print('wrote')\n"

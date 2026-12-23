@@ -70,7 +70,7 @@ flowchart LR
   ports. CTFd's setup page, which makes whoever finishes it the administrator, is
   blocked at the proxy and completed from the command line.
 - **Challenges run on their own machine.** Players are supposed to break into them.
-  Each has no route to the internet, to the machine it runs on, or to other challenges.
+  They have no route to the internet or to the machine they run on.
 - **CTFd is not modified.** The official image is pinned in [`compose.yaml`](compose.yaml).
   Styling is a stylesheet added through CTFd's theme header setting, and the one
   behavior change is a small plugin.

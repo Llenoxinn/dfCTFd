@@ -58,7 +58,7 @@ The samples already limit what a solved challenge can do. Keep these when you co
 | Setting | Why |
 | --- | --- |
 | `read_only`, and the database opened read-only | One team cannot change the challenge for another |
-| `internal` network with an `isolated` gateway | A player who breaks in cannot attack the internet, the host or other challenges |
+| `internal` network with an `isolated` gateway | A player who breaks in cannot reach the internet or the host. They can still open the other challenges' public ports, as every player can |
 | `cap_drop`, `no-new-privileges`, `USER nobody` | Breaking in gives as little power as possible |
 | `mem_limit`, `cpus`, `pids_limit` | One player cannot freeze everything |
 
