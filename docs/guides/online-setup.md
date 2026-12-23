@@ -128,7 +128,8 @@ Test with two or three people's real UP addresses before announcing anything.
 
 New challenges are visible to signed-in players as soon as you make them visible, unless
 a start time is set. In **Admin Panel → Config → Start and End Time**, set the start
-and end, and a freeze time if you want one. Check the time zone shown on the page.
+and end, and a freeze time if you want one. Check the time zone shown on the page. The home
+page then shows both times and a countdown, in each player's own time zone.
 
 ## Before you announce it
 

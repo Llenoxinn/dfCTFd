@@ -205,8 +205,8 @@ class Site(unittest.TestCase):
         self.assertEqual(set(outcomes) - {("incorrect", "correct"),
                                           ("incorrect", "already_solved"),
                                           ("already_solved", "already_solved")}, set())
-        solves = [right for _, right in outcomes].count("correct")
-        self.assertEqual(solves, len({p["team"] for p in players}))
+        type(self).teams = {p["team"] for p in players}
+        self.assertEqual([right for _, right in outcomes].count("correct"), len(self.teams))
         type(self).player = players[0]
         type(self).passwords = {p["name"]: p["password"] for p in players}
         type(self).challenge = challenge
@@ -222,6 +222,37 @@ class Site(unittest.TestCase):
         ]
         self.assertIn(429, statuses)
         self.assertTrue(Browser(SITE).login("player2", self.passwords["player2"]))
+
+    def test_09c_theme_pages_have_what_they_need(self):
+        login = Browser(SITE)
+        self.assertTrue(login.login("player0", self.passwords["player0"]))
+        team = login.api("/teams/me").json()["data"]
+        for path, marker in (
+            ("/", "dfctf.js"), ("/scoreboard", "Top players"), ("/team", "Invite a teammate"),
+            (f"/teams/{team['id']}", "df-account-chart"), ("/user", "Edit profile"),
+            (f"/users/{team['members'][0]}", "Plays for"),
+        ):
+            page = login.get(path)
+            self.assertEqual(page.status, 200, path)
+            self.assertIn(marker, page.text, path)
+            for script in re.findall(r'<script[^>]+src="([^"]+)"', page.text):
+                self.assertTrue(script.startswith("/"), script)
+                self.assertEqual(login.get(script).status, 200, script)
+        self.assertNotIn("/themes/dfctf/static/dfctf/", login.get("/challenges").text)
+
+        self.assertEqual(login.get(f"/teams/{team['id']}?error=x").status, 200)
+
+        teammate = Browser(SITE)
+        self.assertTrue(teammate.login("player1", self.passwords["player1"]))
+        self.assertNotIn("Disband Team</button>", teammate.get("/team").text)
+
+        # The Top players tab adds these two replies together.
+        members = [m for t in login.api("/scoreboard").json()["data"] for m in t["members"]]
+        details = login.api("/scoreboard/top/50").json()["data"].values()
+        solves = [s for t in details for s in t["solves"]]
+        self.assertEqual(len(solves), len(self.teams))
+        self.assertEqual({m["id"]: m["score"] for m in members if m["score"]},
+                         {s["user_id"]: s["value"] for s in solves})
 
     def test_10_data_survives_recreating_the_containers(self):
         self.compose("down")

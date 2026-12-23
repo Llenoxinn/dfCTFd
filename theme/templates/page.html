@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="container">
+    {{ content | safe }}
+
+    {% if request.path in ("/", "/index") and (Configs.start or Configs.end) %}
+      <dl class="df-when" data-start="{{ Configs.start or '' }}" data-end="{{ Configs.end or '' }}" hidden></dl>
+    {% endif %}
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/page.js") }}
+  <script defer src="{{ url_for('views.themes_beta', theme='dfctf', path='dfctf/dfctf.js') }}"></script>
+{% endblock %}

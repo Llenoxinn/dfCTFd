@@ -98,7 +98,8 @@ Then unplug the router from the internet and load the page again. It should look
 ## 5. On the day
 
 - Turn off sleep and automatic updates on the host.
-- Set the start and end time in **Admin Panel → Config → Start and End Time**.
+- Set the start and end time in **Admin Panel → Config → Start and End Time**. The home page
+  then shows a countdown.
 - Make a backup before the start, every hour, and at the end, and copy each to a USB drive.
 - Keep the second computer ready to take over:
   [Move to another computer](backup-and-restore.md#move-to-another-computer).

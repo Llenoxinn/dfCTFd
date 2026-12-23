@@ -60,6 +60,7 @@ services:
     volumes:
       - uploads:/var/uploads
       - logs:/var/log/CTFd
+      - ./theme:/opt/CTFd/CTFd/themes/dfctf:ro
       - ./plugins/dfctfd_limits:/opt/CTFd/CTFd/plugins/dfctfd_limits:ro
       - ./scripts/container:/opt/dfctfd:ro
       - ./branding:/opt/dfctfd-branding:ro

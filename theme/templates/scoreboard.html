@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="jumbotron">
+    <div class="container">
+      <h1>{% trans %}Scoreboard{% endtrans %}</h1>
+    </div>
+  </div>
+  <div class="container" id="df-scoreboard">
+    {% include "components/errors.html" %}
+
+    {% if Configs.user_mode == "teams" %}
+      <div class="df-tabs" role="tablist">
+        <button type="button" role="tab" id="df-tab-teams" data-view="teams" aria-selected="true" aria-controls="df-standings">{% trans %}Teams{% endtrans %}</button>
+        <button type="button" role="tab" id="df-tab-players" data-view="players" aria-selected="false" aria-controls="df-standings" tabindex="-1">Top players</button>
+      </div>
+    {% endif %}
+
+    <nav class="nav nav-pills nav-fill py-3" id="df-brackets" hidden></nav>
+
+    <div id="df-standings"{% if Configs.user_mode == "teams" %} role="tabpanel" aria-labelledby="df-tab-teams"{% endif %}>
+      <div class="df-chart df-chart-scores" id="df-score-chart" hidden></div>
+      <table class="table table-striped align-middle df-table" hidden>
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+      <h3 class="text-center text-muted py-5" id="df-message" role="status">Loading scores</h3>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/page.js") }}
+  {% include "components/df_scripts.html" %}
+{% endblock %}

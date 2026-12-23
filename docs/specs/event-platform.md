@@ -1,7 +1,7 @@
 # dfCTFd plan
 
-Status: approved. v0.1 is built and tested on one computer. Not yet run on a real
-server or event network.
+Status: approved. v0.1 is released to `main`. v0.2 is built and tested. Neither has run on
+a real server or event network yet.
 
 ## Goal
 
@@ -31,7 +31,7 @@ ready before the first event.
 | Version | What it adds |
 | --- | --- |
 | **v0.1 (MVP)** | A CTF that can be played end to end, in online or local mode: CTFd over HTTPS, dfCTF colors, file challenges, shared web challenges on the challenge server, backup and restore, automated tests |
-| **v0.2** | Full dfCTF theme: homepage, challenge board, profile pages, and a scoreboard with Teams and Top players tabs |
+| **v0.2** | dfCTF theme: event times on the home page, new team and profile pages, and a scoreboard with Teams and Top players tabs. The challenge board keeps CTFd's layout, and the score graph keeps CTFd's style with clearer colors |
 | **v0.3** | Launch Instance: a private copy of a challenge and a unique flag per player or team |
 | **v1.0** | Event-ready: load test, security review, full rehearsal, event-day runbook |
 
